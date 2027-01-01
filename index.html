@@ -201,6 +201,23 @@
       opacity: var(--co, 0);
       will-change: transform, opacity, filter;
     }
+
+    h1 { overflow: visible; }
+    .script {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: 128%;
+      height: auto;
+      transform: translate(-50%, -50%);
+      overflow: visible;
+      pointer-events: none;
+      opacity: 1;
+      filter: drop-shadow(0 0 10px rgba(214, 232, 255, .35));
+      transition: opacity .45s ease;
+    }
+    .script.settled { opacity: 0; }
+    .pen { pointer-events: none; }
     .tagline {
       position: relative; z-index: 1;
       margin: 22px 0 0;
@@ -308,7 +325,84 @@
       <div class="card">
         <span class="surface-light" aria-hidden="true"></span>
         <span class="rim" aria-hidden="true"></span>
-        <h1 aria-label="Faizy" tabindex="0"><span class="ch">F</span><span class="ch">a</span><span class="ch">i</span><span class="ch">z</span><span class="ch">y</span></h1>
+        <h1 aria-label="Faizy" tabindex="0"><span class="ch">F</span><span class="ch">a</span><span class="ch">i</span><span class="ch">z</span><span class="ch">y</span><svg class="script" viewBox="36 104 1000 548" aria-hidden="true" focusable="false">
+      <defs>
+        <filter id="pen-glow" x="-80%" y="-80%" width="260%" height="260%">
+          <feGaussianBlur stdDeviation="7" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <linearGradient id="ink" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f7f5fb"/>
+          <stop offset=".45" stop-color="#ffffff"/>
+          <stop offset=".7" stop-color="#d5f3ee"/>
+          <stop offset="1" stop-color="#d9d2ee"/>
+        </linearGradient>
+      </defs>
+      <g class="ink" fill="none" stroke="url(#ink)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M67.0 218.0 L69.0 234.0 L74.0 245.0 L92.0 265.0 L77.0 250.0"/>
+        <path d="M68.0 217.0 L68.0 207.0 L74.0 191.0 L93.0 170.0 L114.0 158.0 L154.0 149.0 L200.0 150.0 L266.0 162.0 L387.0 189.0 L436.0 196.0 L439.0 182.0 L447.0 170.0 L461.0 156.0 L476.0 146.0 L508.0 136.0 L539.0 135.0 L558.0 141.0 L566.0 151.0 L567.0 161.0 L564.0 172.0 L550.0 186.0 L525.0 196.0 L495.0 200.0 L473.0 200.0 L437.0 196.0"/>
+        <path d="M537.0 192.0 L542.0 190.0"/>
+        <path d="M550.0 185.0 L560.0 178.0"/>
+        <path d="M558.0 142.0 L556.0 140.0 L544.0 137.0"/>
+        <path d="M483.0 144.0 L476.0 147.0"/>
+        <path d="M455.0 161.0 L450.0 166.0"/>
+        <path d="M440.0 180.0 L440.0 182.0"/>
+        <path d="M431.0 197.0 L430.0 209.0 L423.0 240.0 L421.0 285.0 L413.0 287.0 L375.0 288.0 L347.0 291.0"/>
+        <path d="M421.0 287.0 L421.0 321.0 L419.0 337.0 L414.0 355.0 L404.0 377.0 L396.0 388.0 L379.0 405.0 L357.0 417.0 L335.0 425.0 L303.0 430.0 L264.0 430.0 L224.0 422.0 L198.0 410.0 L184.0 400.0 L166.0 382.0 L154.0 361.0"/>
+        <path d="M165.0 379.0 L171.0 388.0 L190.0 405.0"/>
+        <path d="M205.0 414.0 L214.0 418.0"/>
+        <path d="M350.0 420.0 L355.0 418.0"/>
+        <path d="M371.0 409.0 L384.0 401.0 L395.0 390.0 L406.0 374.0"/>
+        <path d="M412.0 361.0 L413.0 358.0"/>
+        <path d="M422.0 286.0 L505.0 286.0"/>
+        <path d="M381.0 188.0 L371.0 186.0"/>
+        <path d="M114.0 159.0 L110.0 161.0"/>
+        <path d="M99.0 167.0 L90.0 172.0 L77.0 186.0"/>
+        <path d="M527.0 384.0 L529.0 373.0 L534.0 363.0 L547.0 348.0 L559.0 341.0 L568.0 339.0 L587.0 340.0 L595.0 345.0 L590.0 342.0"/>
+        <path d="M562.0 341.0 L547.0 349.0"/>
+        <path d="M539.0 357.0 L535.0 361.0"/>
+        <path d="M544.0 424.0 L539.0 421.0"/>
+        <path d="M569.0 418.0 L566.0 420.0"/>
+        <path d="M589.0 399.0 L580.0 404.0 L575.0 411.0"/>
+        <path d="M609.0 424.0 L599.0 415.0"/>
+        <path d="M637.0 420.0 L634.0 422.0"/>
+        <path d="M657.0 426.0 L651.0 420.0"/>
+        <path d="M526.0 385.0 L526.0 402.0 L528.0 409.0 L532.0 416.0 L539.0 422.0 L551.0 425.0 L558.0 424.0 L570.0 417.0 L581.0 403.0 L589.0 398.0 L594.0 403.0 L594.0 406.0 L600.0 416.0 L607.0 423.0 L618.0 426.0 L630.0 424.0 L647.0 414.0 L647.0 402.0 L644.0 399.0 L643.0 391.0 L647.0 333.0"/>
+        <path d="M648.0 402.0 L660.0 395.0 L668.0 379.0"/>
+        <path d="M638.0 265.0 L638.0 274.0 L644.0 281.0 L651.0 282.0 L660.0 278.0 L663.0 270.0 L660.0 261.0 L653.0 257.0 L647.0 257.0 L644.0 258.0 L639.0 264.0 L642.0 259.0"/>
+        <path d="M644.0 280.0 L640.0 278.0"/>
+        <path d="M669.0 378.0 L667.0 381.0"/>
+        <path d="M659.0 395.0 L656.0 399.0"/>
+        <path d="M647.0 415.0 L645.0 417.0 L648.0 416.0 L659.0 427.0 L664.0 429.0 L681.0 429.0 L691.0 424.0 L708.0 408.0 L713.0 401.0 L736.0 360.0 L749.0 342.0 L765.0 328.0 L779.0 323.0 L791.0 323.0 L802.0 328.0 L808.0 334.0 L811.0 341.0 L812.0 355.0 L807.0 372.0 L791.0 395.0 L789.0 404.0 L785.0 407.0 L775.0 409.0 L767.0 416.0 L772.0 411.0"/>
+        <path d="M788.0 406.0 L795.0 408.0 L803.0 417.0 L808.0 431.0 L810.0 446.0 L813.0 449.0 L824.0 445.0 L848.0 419.0 L864.0 398.0 L878.0 390.0 L881.0 374.0 L889.0 351.0"/>
+        <path d="M878.0 391.0 L881.0 394.0 L883.0 411.0 L891.0 421.0 L905.0 425.0 L917.0 422.0 L933.0 406.0 L942.0 401.0 L950.0 354.0"/>
+        <path d="M942.0 403.0 L944.0 405.0 L943.0 440.0 L946.0 442.0 L956.0 438.0 L985.0 409.0 L1002.0 385.0 L996.0 395.0 L977.0 418.0 L957.0 438.0"/>
+        <path d="M945.0 443.0 L942.0 448.0 L942.0 459.0 L939.0 468.0 L929.0 472.0 L925.0 476.0 L900.0 522.0 L892.0 544.0 L885.0 572.0 L885.0 595.0 L889.0 607.0 L895.0 613.0 L906.0 616.0 L914.0 615.0 L921.0 611.0 L930.0 599.0 L937.0 579.0 L942.0 545.0 L942.0 471.0 L940.0 469.0"/>
+        <path d="M931.0 597.0 L929.0 599.0"/>
+        <path d="M925.0 606.0 L917.0 614.0"/>
+        <path d="M893.0 612.0 L888.0 603.0"/>
+        <path d="M897.0 532.0 L901.0 522.0"/>
+        <path d="M918.0 489.0 L927.0 473.0"/>
+        <path d="M941.0 403.0 L931.0 407.0 L927.0 412.0"/>
+        <path d="M920.0 420.0 L919.0 421.0"/>
+        <path d="M891.0 420.0 L886.0 416.0"/>
+        <path d="M871.0 394.0 L865.0 396.0 L847.0 419.0"/>
+        <path d="M831.0 437.0 L830.0 438.0"/>
+        <path d="M812.0 450.0 L810.0 468.0 L800.0 472.0 L794.0 478.0 L768.0 518.0 L759.0 540.0 L754.0 562.0 L754.0 585.0 L756.0 593.0 L764.0 603.0 L774.0 606.0 L783.0 604.0 L796.0 592.0 L808.0 560.0 L812.0 531.0 L813.0 471.0 L810.0 469.0"/>
+        <path d="M795.0 592.0 L793.0 595.0"/>
+        <path d="M761.0 600.0 L757.0 593.0"/>
+        <path d="M762.0 534.0 L769.0 518.0"/>
+        <path d="M789.0 486.0 L798.0 473.0 L802.0 472.0"/>
+        <path d="M804.0 419.0 L802.0 417.0"/>
+        <path d="M794.0 392.0 L798.0 387.0"/>
+        <path d="M807.0 373.0 L809.0 368.0"/>
+        <path d="M806.0 331.0 L798.0 326.0"/>
+        <path d="M762.0 331.0 L753.0 337.0 L739.0 355.0"/>
+        <path d="M716.0 395.0 L702.0 415.0 L687.0 427.0"/>
+      </g>
+      <circle class="pen-halo" r="34" fill="rgba(186,220,255,.55)" opacity="0"/>
+      <circle class="pen" r="16" fill="#ffffff" filter="url(#pen-glow)" opacity="0"/>
+    </svg></h1>
         <p class="tagline">New site in the works.</p>
         <nav aria-label="Social links">
           <a href="https://x.com/thisisfaizy" rel="me noopener">
@@ -617,27 +711,74 @@ void main(){
       } catch (e) { stage.classList.remove("refractive"); }
     }
 
-    // ---------- intro: glass light condensing into the wordmark ----------
-    let introStart = 0;
+    // ---------- intro: "Faizy" written stroke by stroke, then settles into glass ----------
+    const scriptSvg = document.querySelector(".script");
+    const inkPaths = Array.from(scriptSvg.querySelectorAll(".ink path"));
+    const pen = scriptSvg.querySelector(".pen");
+    const penHalo = scriptSvg.querySelector(".pen-halo");
+    const inkLens = inkPaths.map(path => {
+      const len = path.getTotalLength();
+      path.style.strokeDasharray = len + " " + len;
+      path.style.strokeDashoffset = String(len);
+      return len;
+    });
+    const inkTotal = inkLens.reduce((a, b) => a + b, 0);
+    let introStart = performance.now();
     let introOn = true;
     function playIntro() {
-      introStart = sim;
+      introStart = performance.now();
       introOn = true;
+      scriptSvg.classList.remove("settled");
     }
     function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+    function easeInOut(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+    function drawInk(progress) {
+      let remain = inkTotal * progress;
+      let tip = null;
+      for (let i = 0; i < inkPaths.length; i++) {
+        const len = inkLens[i];
+        const path = inkPaths[i];
+        if (remain >= len) {
+          path.style.strokeDashoffset = "0";
+          tip = path.getPointAtLength(len);
+          remain -= len;
+        } else if (remain > 0) {
+          path.style.strokeDashoffset = String(len - remain);
+          tip = path.getPointAtLength(remain);
+          remain = 0;
+        } else {
+          path.style.strokeDashoffset = String(len);
+        }
+      }
+      if (tip && progress < 1) {
+        pen.setAttribute("cx", tip.x.toFixed(1));
+        pen.setAttribute("cy", tip.y.toFixed(1));
+        pen.setAttribute("opacity", "1");
+        penHalo.setAttribute("cx", tip.x.toFixed(1));
+        penHalo.setAttribute("cy", tip.y.toFixed(1));
+        penHalo.setAttribute("opacity", "1");
+      } else {
+        pen.setAttribute("opacity", "0");
+        penHalo.setAttribute("opacity", "0");
+      }
+    }
     function updateIntro() {
-      const dur = gentle ? 2.6 : 1.7;
-      const t = sim - introStart;
-      letters.forEach((el, i) => {
-        const local = clamp((t - i * 0.16) / dur, 0, 1);
-        const e = easeOut(local);
-        const fromY = (i % 2 === 0 ? 26 : -18);
-        const fromX = (i - 2) * 10;
-        el.style.setProperty("--co", e.toFixed(3));
-        el.style.setProperty("--cy", ((1 - e) * fromY).toFixed(2) + "px");
-        el.style.setProperty("--cx", ((1 - e) * fromX).toFixed(2) + "px");
-        el.style.setProperty("--cs", (0.86 + 0.14 * e).toFixed(3));
-        el.style.filter = "blur(" + ((1 - e) * 10).toFixed(2) + "px) drop-shadow(0 2px 0 rgba(255,255,255,.12)) drop-shadow(0 12px 22px rgba(0,0,0,.28))";
+      const writeDur = gentle ? 1.15 : 2.3;
+      const settleDur = gentle ? 0.35 : 0.55;
+      const t = (performance.now() - introStart) / 1000;
+      const raw = clamp(t / writeDur, 0, 1);
+      const written = easeInOut(raw);
+      drawInk(written);
+      const settle = easeOut(clamp((t - writeDur) / settleDur, 0, 1));
+      if (settle > 0) scriptSvg.classList.add("settled");
+      else scriptSvg.classList.remove("settled");
+      scriptSvg.style.opacity = (1 - settle).toFixed(3);
+      letters.forEach(el => {
+        el.style.setProperty("--co", settle.toFixed(3));
+        el.style.setProperty("--cy", "0px");
+        el.style.setProperty("--cx", "0px");
+        el.style.setProperty("--cs", "1");
+        el.style.filter = "drop-shadow(0 2px 0 rgba(255,255,255,.12)) drop-shadow(0 12px 22px rgba(0,0,0,.28))";
       });
       const tag = easeOut(clamp((t - 0.9) / 0.8, 0, 1));
       const nav = easeOut(clamp((t - 1.15) / 0.8, 0, 1));
@@ -647,7 +788,7 @@ void main(){
       const sweepSpeed = gentle ? 0.045 : 0.11;
       const sheen = ((sim * sweepSpeed) % 1) * 240;
       letters.forEach(el => el.style.setProperty("--sheen", sheen.toFixed(1) + "%"));
-      if (t > dur + 1.2) introOn = false;
+      if (t > writeDur + settleDur + 0.4) introOn = false;
     }
 
     // ---------- trails and sparks ----------
