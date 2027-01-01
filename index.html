@@ -107,6 +107,7 @@
     }
     .stage {
       position: relative; width: min(100%, 660px);
+      scale: .8;
       transform-style: preserve-3d;
       pointer-events: auto;
     }
@@ -282,21 +283,7 @@
       -webkit-mask-image: radial-gradient(ellipse at 50% 48%, rgba(0,0,0,.22) 0%, rgba(0,0,0,.38) 38%, #000 88%);
       mask-image: radial-gradient(ellipse at 50% 48%, rgba(0,0,0,.22) 0%, rgba(0,0,0,.38) 38%, #000 88%);
     }
-    .palestine {
-      position: relative; z-index: 1;
-      display: flex; align-items: center; justify-content: center;
-      width: 34px; height: 23px;
-      margin: 16px auto -30px;
-      border-radius: 6px;
-      border: 1px solid rgba(255,255,255,.24);
-      background: linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.03));
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 3px 10px rgba(0,0,0,.15);
-      opacity: var(--nav, 0);
-    }
-    .palestine svg { width: 24px; height: 16px; display: block; }
     @media (max-width: 600px) {
-      .palestine { margin: 12px auto -12px; width: 30px; height: 21px; }
-      .palestine svg { width: 21px; height: 14px; }
       .girih { opacity: .11; }
     }
     @media (prefers-reduced-transparency: reduce) {
@@ -503,26 +490,6 @@
             <span>GitHub</span>
           </a>
         </nav>
-        <div class="palestine" role="img" aria-label="Palestine">
-          <svg viewBox="0 0 30 20" aria-hidden="true" focusable="false">
-            <title>Palestine</title>
-            <defs><clipPath id="palestine-clip"><rect width="30" height="20" rx="2"/></clipPath>
-              <linearGradient id="palestine-glass" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#fff" stop-opacity=".30"/>
-                <stop offset=".48" stop-color="#fff" stop-opacity=".10"/>
-                <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
-                <stop offset="1" stop-color="#fff" stop-opacity=".12"/>
-              </linearGradient>
-            </defs>
-            <g clip-path="url(#palestine-clip)" opacity=".78">
-              <rect width="30" height="20" fill="#f4f2f7"/>
-              <rect width="30" height="6.667" fill="#111218"/>
-              <rect y="13.333" width="30" height="6.667" fill="#168a4a"/>
-              <path d="M0 0 L12 10 L0 20 Z" fill="#cf3545"/>
-              <rect width="30" height="20" fill="url(#palestine-glass)"/>
-            </g>
-          </svg>
-        </div>
       </div>
     </div>
   </main>
