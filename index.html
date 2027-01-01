@@ -156,6 +156,152 @@
       *, *::before, *::after { animation: none !important; transition: none !important; }
       .layer, nav a, nav a:hover { transform: none !important; }
     }
+
+    /* Sculpted background layers give the glass visible detail to bend. */
+    .silk { width: 116%; height: 116%; left: -8%; top: -8%; }
+    .silk svg { display: block; width: 100%; height: 100%; }
+    .orb { filter: blur(35px); }
+    .mauve { filter: blur(30px); }
+    .ribbon { display: none; }
+    .ring { border-color: rgba(255,255,255,.07); }
+    .grain {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'160'%20height%3D'160'%3E%3Cfilter%20id%3D'n'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'.8'%20numOctaves%3D'3'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20filter%3D'url(%23n)'%2F%3E%3C%2Fsvg%3E");
+      background-size: 160px 160px;
+      opacity: .055;
+    }
+
+    main { perspective: 1400px; }
+    .stage { position: relative; width: min(100%, 660px); transform-style: preserve-3d; }
+    .pane {
+      position: absolute; inset: 0; border-radius: 42px; pointer-events: none;
+      border: 1px solid rgba(255,255,255,.13);
+      background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.015) 55%, rgba(255,255,255,.05));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 20px 50px rgba(0,0,0,.25);
+    }
+    .pane.back { transform: translate3d(calc(-10px - var(--tx,0) * 8px), calc(12px + var(--ty,0) * -5px), 0) rotate(-4deg); opacity: .65; }
+    .pane.middle { transform: translate3d(calc(10px + var(--tx,0) * 5px), calc(-8px + var(--ty,0) * 4px), 0) rotate(2.6deg); }
+
+    .stage .card {
+      width: 100%;
+      padding: 100px 68px 48px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 42px;
+      background:
+        linear-gradient(115deg, rgba(255,255,255,.10), transparent 32%, transparent 68%, rgba(255,255,255,.055)),
+        linear-gradient(180deg, rgba(24,24,33,.30), rgba(16,17,24,.40));
+      -webkit-backdrop-filter: blur(24px) saturate(175%);
+      backdrop-filter: blur(24px) saturate(175%);
+      box-shadow:
+        inset 0 2px 1px rgba(255,255,255,.28),
+        inset 0 -2px 1px rgba(255,255,255,.16),
+        inset 2px 0 1px rgba(194,177,255,.16),
+        inset -2px 0 1px rgba(137,224,211,.15),
+        inset 0 0 0 7px rgba(255,255,255,.025),
+        inset 0 -28px 50px -24px rgba(190,180,230,.20),
+        inset 0 24px 45px -26px rgba(255,255,255,.22),
+        0 2px 3px rgba(0,0,0,.25),
+        0 18px 36px rgba(0,0,0,.22),
+        0 50px 110px rgba(0,0,0,.55);
+    }
+    .stage.refractive .card {
+      backdrop-filter: url("#liquid-glass") blur(14px) saturate(175%);
+    }
+    .card::before { display: none; }
+    .surface-light, .rim {
+      position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+    }
+    .surface-light {
+      z-index: -1;
+      background:
+        radial-gradient(420px circle at var(--lx,25%) var(--ly,0%), rgba(255,255,255,.15), rgba(255,255,255,.045) 38%, transparent 72%),
+        linear-gradient(125deg, transparent 20%, rgba(255,255,255,.035) 43%, transparent 57%);
+    }
+    .rim { display: none; }
+    @supports ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+      .rim, nav a::after {
+        display: block;
+        padding: 1.5px;
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        mask-composite: exclude;
+      }
+      .rim {
+        inset: -1px;
+        background:
+          radial-gradient(260px circle at var(--lx,25%) var(--ly,0%), rgba(255,255,255,.95), rgba(255,255,255,.35) 40%, transparent 75%),
+          linear-gradient(140deg, rgba(255,255,255,.65) 0%, rgba(194,178,255,.28) 16%, rgba(255,255,255,.04) 35%, rgba(255,255,255,.04) 65%, rgba(132,220,207,.32) 84%, rgba(255,255,255,.5) 100%);
+      }
+    }
+
+    h1 {
+      font-size: clamp(5.25rem, 14vw, 10rem);
+      background: linear-gradient(175deg, #ffffff 10%, #f1edf9 43%, #bdb5d1 78%, #efebf5 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: drop-shadow(0 2px 0 rgba(255,255,255,.12)) drop-shadow(0 12px 22px rgba(0,0,0,.28));
+    }
+    .tagline { color: rgba(242,239,248,.82); }
+
+    nav { margin-top: 46px; border-top: 0; padding-top: 0; }
+    nav a {
+      position: relative;
+      min-height: 56px;
+      border-radius: 999px;
+      border-color: rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.15) 0%, rgba(255,255,255,.045) 48%, rgba(255,255,255,.025) 72%, rgba(255,255,255,.11) 100%);
+      box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.35),
+        inset 0 -2px 3px rgba(255,255,255,.12),
+        inset 1px 0 1px rgba(192,176,255,.12),
+        inset -1px 0 1px rgba(135,221,207,.12),
+        0 8px 20px rgba(0,0,0,.20);
+      transition: background .3s ease, transform .45s cubic-bezier(.2,.8,.2,1.25), box-shadow .3s ease;
+    }
+    nav a::after {
+      content: ""; display: none; position: absolute; inset: -1px;
+      border-radius: inherit; pointer-events: none;
+      background: linear-gradient(160deg, rgba(255,255,255,.55), rgba(255,255,255,.04) 45%, rgba(255,255,255,.04) 65%, rgba(255,255,255,.3));
+    }
+    @supports ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+      nav a::after { display: block; padding: 1px; }
+    }
+    nav a:hover {
+      background: linear-gradient(180deg, rgba(255,255,255,.23), rgba(255,255,255,.08) 55%, rgba(255,255,255,.15));
+      box-shadow: inset 0 1px 1px rgba(255,255,255,.5), inset 0 -2px 3px rgba(255,255,255,.18), 0 12px 28px rgba(0,0,0,.25);
+    }
+    nav a:active { transform: scale(.98); }
+
+    @media (max-width: 600px) {
+      .stage .card { padding: 78px 22px 24px; border-radius: 32px; }
+      .pane { border-radius: 32px; }
+      .pane.back { transform: translate3d(-5px,9px,0) rotate(-3deg); }
+      .pane.middle { transform: translate3d(5px,-7px,0) rotate(2deg); }
+      .stage.refractive .card { backdrop-filter: blur(24px) saturate(175%); }
+      .orb, .mauve { filter: none; }
+      nav { margin-top: 38px; }
+      nav a { min-height: 52px; }
+    }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .stage .card, .stage.refractive .card { background: #1c1b26; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      nav a { background: #2b2937; }
+      .pane { background: #15151e; }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      .stage .card, .stage.refractive .card { background: #1c1b26; -webkit-backdrop-filter: none; backdrop-filter: none; }
+      nav a { background: #2b2937; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stage, .stage .card { transform: none !important; }
+      .pane.back { transform: translate3d(-10px,12px,0) rotate(-4deg); }
+      .pane.middle { transform: translate3d(10px,-8px,0) rotate(2.6deg); }
+      .stage.refractive .card { backdrop-filter: blur(24px) saturate(175%); }
+    }
+    @media (max-width: 600px) and (prefers-reduced-motion: reduce) {
+      .pane.back { transform: translate3d(-5px,9px,0) rotate(-3deg); }
+      .pane.middle { transform: translate3d(5px,-7px,0) rotate(2deg); }
+    }
   </style>
 </head>
 <body>
@@ -164,13 +310,59 @@
     <div class="layer orb violet" data-depth="32"></div>
     <div class="layer orb teal" data-depth="26"></div>
     <div class="layer orb mauve" data-depth="-22"></div>
+    <div class="layer silk" data-depth="-16">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="silk-a" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#b8a6d8" stop-opacity=".03"/>
+            <stop offset=".38" stop-color="#ab96ce" stop-opacity=".42"/>
+            <stop offset=".53" stop-color="#e0d6ef" stop-opacity=".32"/>
+            <stop offset=".7" stop-color="#68649f" stop-opacity=".35"/>
+            <stop offset="1" stop-color="#343d70" stop-opacity=".03"/>
+          </linearGradient>
+          <linearGradient id="silk-b" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stop-color="#385d61" stop-opacity=".02"/>
+            <stop offset=".4" stop-color="#588e89" stop-opacity=".36"/>
+            <stop offset=".62" stop-color="#b5d5cb" stop-opacity=".24"/>
+            <stop offset=".8" stop-color="#7777af" stop-opacity=".30"/>
+            <stop offset="1" stop-color="#a28cc4" stop-opacity=".02"/>
+          </linearGradient>
+          <linearGradient id="silk-edge" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+            <stop offset=".5" stop-color="#fff" stop-opacity=".35"/>
+            <stop offset="1" stop-color="#fff" stop-opacity=".02"/>
+          </linearGradient>
+        </defs>
+        <path d="M-100 210 C220 40 410 650 760 420 S1190 80 1540 250 L1540 410 C1190 230 1060 570 740 610 S210 250-100 430Z" fill="url(#silk-a)"/>
+        <path d="M-100 210 C220 40 410 650 760 420 S1190 80 1540 250" fill="none" stroke="url(#silk-edge)" stroke-width="1.5"/>
+        <path d="M-100 270 C230 120 430 680 755 460 S1200 135 1540 300" fill="none" stroke="url(#silk-edge)" stroke-opacity=".45"/>
+        <path d="M-100 340 C240 210 450 700 750 525 S1210 190 1540 355" fill="none" stroke="url(#silk-edge)" stroke-opacity=".3"/>
+        <path d="M-100 760 C260 900 430 300 820 480 S1200 850 1540 440 L1540 620 C1170 1010 1020 620 760 650 S280 1020-100 900Z" fill="url(#silk-b)"/>
+        <path d="M-100 760 C260 900 430 300 820 480 S1200 850 1540 440" fill="none" stroke="url(#silk-edge)" stroke-width="1.5"/>
+        <path d="M-100 825 C280 950 460 390 810 535 S1200 920 1540 530" fill="none" stroke="url(#silk-edge)" stroke-opacity=".4"/>
+      </svg>
+    </div>
     <div class="layer ring outer" data-depth="12"></div>
     <div class="layer ring" data-depth="-20"></div>
     <div class="layer ribbon" data-depth="42"></div>
     <div class="vignette"></div>
+    <div class="grain"></div>
   </div>
+  <svg class="defs" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="liquid-glass" x="0%" y="0%" width="100%" height="100%" filterUnits="objectBoundingBox" color-interpolation-filters="sRGB">
+        <feImage id="glass-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="map"/>
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="64" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
   <main>
+    <div class="stage">
+    <div class="pane back" aria-hidden="true"></div>
+    <div class="pane middle" aria-hidden="true"></div>
     <div class="card">
+      <span class="surface-light" aria-hidden="true"></span>
+      <span class="rim" aria-hidden="true"></span>
       <h1>Faizy</h1>
       <p class="tagline">New site in the works.</p>
       <nav aria-label="Social links">
@@ -184,12 +376,82 @@
       </a>
     </nav>
     </div>
+    </div>
   </main>
   <script>
     (() => {
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
       const touch = window.matchMedia("(hover: none), (pointer: coarse)");
       const layers = Array.from(document.querySelectorAll("[data-depth]"));
+      const stage = document.querySelector(".stage");
+      const card = document.querySelector(".card");
+      let pointerX = window.innerWidth * .35, pointerY = window.innerHeight * .3;
+      let lightX = .25, lightY = .05;
+      let cardRect = null;
+
+      // SVG backdrop displacement is supported by Chromium; other browsers keep frosted CSS glass.
+      const brands = navigator.userAgentData && navigator.userAgentData.brands;
+      const chromium = brands ? brands.some((b) => b.brand === "Chromium") : /Chrome\//.test(navigator.userAgent);
+      const desktop = window.matchMedia("(min-width: 768px) and (pointer: fine)");
+      let previousSize = "";
+      function updateGlass() {
+        cardRect = null;
+        const connection = navigator.connection;
+        const allowed = chromium && window.innerWidth >= 768 && (desktop.matches || !navigator.maxTouchPoints) && !reduced.matches &&
+          !(connection && connection.saveData) &&
+          window.CSS && CSS.supports("backdrop-filter", 'url("#liquid-glass") blur(14px)');
+        if (!allowed) {
+          stage.classList.remove("refractive");
+          previousSize = "";
+          return;
+        }
+        const w = card.offsetWidth, h = card.offsetHeight;
+        const size = w + "x" + h;
+        if (!w || !h || size === previousSize) return;
+        try {
+          const canvas = document.createElement("canvas");
+          const ratio = Math.min(.5, 330 / w);
+          canvas.width = Math.round(w * ratio);
+          canvas.height = Math.round(h * ratio);
+          const ctx = canvas.getContext("2d");
+          if (!ctx) return;
+          const image = ctx.createImageData(canvas.width, canvas.height);
+          const radius = 42, edge = 54;
+          for (let j = 0; j < canvas.height; j++) {
+            for (let i = 0; i < canvas.width; i++) {
+              const px = (i + .5) / canvas.width * w - w / 2;
+              const py = (j + .5) / canvas.height * h - h / 2;
+              const qx = Math.abs(px) - (w / 2 - radius);
+              const qy = Math.abs(py) - (h / 2 - radius);
+              const ox = Math.max(qx, 0), oy = Math.max(qy, 0);
+              const outside = Math.hypot(ox, oy);
+              const distance = outside + Math.min(Math.max(qx, qy), 0) - radius;
+              let nx = 0, ny = 0;
+              if (outside > 0) {
+                nx = ox / outside * Math.sign(px);
+                ny = oy / outside * Math.sign(py);
+              } else if (qx > qy) nx = Math.sign(px);
+              else ny = Math.sign(py);
+              const t = Math.max(0, Math.min(1, 1 + distance / edge));
+              const bend = t * t * (3 - 2 * t);
+              const k = (j * canvas.width + i) * 4;
+              image.data[k] = 128 - nx * bend * 127;
+              image.data[k + 1] = 128 - ny * bend * 127;
+              image.data[k + 2] = 128;
+              image.data[k + 3] = 255;
+            }
+          }
+          ctx.putImageData(image, 0, 0);
+          const map = document.getElementById("glass-map");
+          map.setAttribute("href", canvas.toDataURL("image/png"));
+          map.setAttribute("width", String(w));
+          map.setAttribute("height", String(h));
+          stage.classList.add("refractive");
+          previousSize = size;
+        } catch (_) {
+          stage.classList.remove("refractive");
+        }
+      }
       let frame = 0, last = 0, x = 0, y = 0;
       let mouseX = 0, mouseY = 0, usingMouse = false;
       let orientationX = 0, orientationY = 0, lastOrientation = 0;
@@ -198,6 +460,8 @@
       function onPointer(e) {
         if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
         usingMouse = true;
+        pointerX = e.clientX;
+        pointerY = e.clientY;
         mouseX = clamp((e.clientX / window.innerWidth) * 2 - 1);
         mouseY = clamp((e.clientY / window.innerHeight) * 2 - 1);
       }
@@ -241,6 +505,20 @@
           const py = (y * depth * .75 + driftY * factor) * scale;
           layer.style.transform = "translate3d(" + px.toFixed(2) + "px," + py.toFixed(2) + "px,0)";
         }
+        let targetLightX = .5 + x * .65, targetLightY = .5 + y * .65;
+        if (usingMouse) {
+          if (!cardRect) cardRect = stage.getBoundingClientRect();
+          targetLightX = (pointerX - cardRect.left) / cardRect.width;
+          targetLightY = (pointerY - cardRect.top) / cardRect.height;
+        }
+        lightX += (targetLightX - lightX) * ease;
+        lightY += (targetLightY - lightY) * ease;
+        const tilt = isTouch ? 1.2 : 3;
+        stage.style.transform = "rotateX(" + (-y * tilt).toFixed(2) + "deg) rotateY(" + (x * tilt).toFixed(2) + "deg)";
+        stage.style.setProperty("--tx", x.toFixed(3));
+        stage.style.setProperty("--ty", y.toFixed(3));
+        card.style.setProperty("--lx", (lightX * 100).toFixed(1) + "%");
+        card.style.setProperty("--ly", (lightY * 100).toFixed(1) + "%");
         frame = requestAnimationFrame(tick);
       }
 
@@ -256,9 +534,16 @@
       }
       function sync() {
         stop();
+        updateGlass();
         if (reduced.matches) {
           x = y = mouseX = mouseY = 0;
           for (const layer of layers) layer.style.transform = "";
+          stage.style.removeProperty("transform");
+          stage.style.removeProperty("--tx");
+          stage.style.removeProperty("--ty");
+          card.style.removeProperty("--lx");
+          card.style.removeProperty("--ly");
+          lightX = .25; lightY = .05;
           return;
         }
         if (document.hidden) return;
@@ -274,6 +559,8 @@
         if (query.addEventListener) query.addEventListener("change", sync);
         else query.addListener(sync);
       }
+      desktop.addEventListener ? desktop.addEventListener("change", updateGlass) : desktop.addListener(updateGlass);
+      window.addEventListener("resize", () => { cardRect = null; updateGlass(); }, { passive: true });
       document.addEventListener("visibilitychange", sync);
       sync();
     })();
