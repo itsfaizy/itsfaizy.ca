@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Faizy</title>
   <meta name="description" content="Faizy. New site in the works.">
-  <meta name="theme-color" content="#08090e">
+  <meta name="theme-color" content="#0b0c10">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://itsfaizy.ca/">
   <meta property="og:type" content="website">
@@ -15,10 +15,13 @@
   <meta property="og:site_name" content="Faizy">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:site" content="@thisisfaizy">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2308090e'/%3E%3Cpath d='M21 49V15h23v8H30v7h12v8H30v11z' fill='%23f5f3ff'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0c10'/%3E%3Cpath d='M21 49V15h23v8H30v7h12v8H30v11z' fill='%23f3f1f7'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap">
   <style>
     *, *::before, *::after { box-sizing: border-box; }
-    html { -webkit-text-size-adjust: 100%; background: #08090e; color-scheme: dark; }
+    html { background: #0b0c10; color-scheme: dark; -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
       min-height: 100vh;
@@ -26,82 +29,151 @@
       display: grid;
       place-items: center;
       overflow: hidden;
-      background: #08090e;
-      color: #f5f3ff;
-      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #0b0c10;
+      color: #f4f2f7;
+      font-family: "Manrope", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
     }
-    .aurora { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
-    .glow { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .55; will-change: transform; }
-    .glow.one { width: 65vmax; height: 55vmax; left: -12vmax; top: -20vmax; background: radial-gradient(circle, rgba(108, 76, 255, .55), transparent 68%); animation: drift-one 18s ease-in-out infinite alternate; }
-    .glow.two { width: 60vmax; height: 50vmax; right: -18vmax; bottom: -18vmax; background: radial-gradient(circle, rgba(20, 184, 166, .35), transparent 68%); animation: drift-two 22s ease-in-out infinite alternate; }
-    .glow.three { width: 45vmax; height: 40vmax; right: 5vmax; top: -8vmax; background: radial-gradient(circle, rgba(59, 130, 246, .3), transparent 68%); animation: drift-two 26s ease-in-out infinite alternate-reverse; }
-    .aurora::after {
-      content: ""; position: absolute; inset: 0;
-      background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
-      background-size: 64px 64px;
-      -webkit-mask-image: radial-gradient(ellipse at center, #000 0%, transparent 70%);
-      mask-image: radial-gradient(ellipse at center, #000 0%, transparent 70%);
+    .background { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+    .layer { position: absolute; pointer-events: none; transform: translate3d(0,0,0); }
+    .orb { filter: blur(65px); border-radius: 50%; opacity: .7; }
+    .violet { width: 48vw; height: 55vh; left: 8%; top: 8%; background: radial-gradient(ellipse, rgba(139,112,190,.85), rgba(112,88,160,.3) 55%, transparent 75%); transform-origin: center; }
+    .indigo { width: 50vw; height: 60vh; right: 2%; top: -8%; background: radial-gradient(ellipse, rgba(79,91,166,.85), rgba(62,70,135,.3) 55%, transparent 75%); }
+    .teal { width: 45vw; height: 48vh; right: 12%; bottom: -4%; background: radial-gradient(ellipse, rgba(64,139,134,.75), rgba(49,105,107,.25) 55%, transparent 75%); }
+    .mauve { width: 34vw; height: 36vh; left: 30%; top: 34%; background: radial-gradient(ellipse, rgba(126,105,157,.65), transparent 72%); filter: blur(45px); }
+    .ring {
+      width: min(78vh, 760px); aspect-ratio: 1;
+      left: calc(50% - min(39vh, 380px)); top: calc(50% - min(39vh, 380px));
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255,255,255,.045), rgba(255,255,255,0) 55%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.07);
     }
-    main { position: relative; z-index: 1; width: 100%; max-width: 900px; padding: 40px 24px; text-align: center; }
-    .status {
-      display: inline-flex; align-items: center; gap: 10px;
-      margin: 0 0 28px; padding: 8px 14px;
-      border: 1px solid rgba(255,255,255,.12); border-radius: 999px;
-      background: rgba(255,255,255,.04);
-      color: #c9c7d6; font-size: 13px; letter-spacing: .02em;
-      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    .ring.outer { width: min(112vh, 1100px); left: calc(50% - min(56vh, 550px)); top: calc(50% - min(56vh, 550px)); border-color: rgba(255,255,255,.06); background: none; }
+    .ribbon {
+      width: 115vw; height: 150px; left: -8%; top: 55%;
+      rotate: -18deg;
+      border-top: 1px solid rgba(255,255,255,.10);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      background: linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.01));
+      filter: blur(1px);
     }
-    .status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #5eead4; box-shadow: 0 0 12px #5eead4; }
+    .vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 35%, rgba(8,9,12,.65) 100%); }
+
+    main {
+      position: relative; z-index: 1; width: 100%;
+      padding: max(28px, env(safe-area-inset-top)) 24px max(28px, env(safe-area-inset-bottom));
+      display: flex; justify-content: center;
+    }
+    .card {
+      position: relative;
+      width: min(100%, 620px);
+      padding: 88px 64px 76px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,.20);
+      border-radius: 36px;
+      background: linear-gradient(145deg, rgba(255,255,255,.13), rgba(255,255,255,.045) 48%, rgba(255,255,255,.07));
+      -webkit-backdrop-filter: blur(32px) saturate(165%);
+      backdrop-filter: blur(32px) saturate(165%);
+      box-shadow:
+        inset 0 1px 1px rgba(255,255,255,.32),
+        inset 0 -1px 1px rgba(255,255,255,.08),
+        inset 1px 0 0 rgba(255,255,255,.06),
+        0 12px 30px rgba(0,0,0,.15),
+        0 40px 100px rgba(0,0,0,.45);
+      isolation: isolate;
+    }
+    .card::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      border-radius: inherit; pointer-events: none;
+      background: radial-gradient(ellipse at 30% 0%, rgba(255,255,255,.12), transparent 58%);
+    }
     h1 {
       margin: 0;
-      padding: .08em .06em 0 0;
-      font-size: clamp(5.5rem, 21vw, 13rem);
+      padding-left: .065em;
+      font-size: clamp(5.25rem, 14vw, 9.5rem);
+      font-weight: 600;
       line-height: 1;
-      font-weight: 700;
-      letter-spacing: -.075em;
-      background: linear-gradient(180deg, #fff 25%, #c8c2e8 100%);
-      -webkit-background-clip: text; background-clip: text;
+      letter-spacing: -.065em;
+      background: linear-gradient(180deg, #fff 20%, #d9d5e3 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
       color: transparent;
+      text-shadow: none;
     }
-    .tagline { margin: 22px 0 40px; color: #b8b6c6; font-size: clamp(1.05rem, 2.5vw, 1.3rem); }
-    nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .tagline {
+      margin: 22px 0 0;
+      color: rgba(238,235,244,.76);
+      font-size: 1.125rem;
+      font-weight: 400;
+      letter-spacing: -.01em;
+    }
+    nav {
+      display: flex; justify-content: center; flex-wrap: wrap;
+      gap: 12px; margin: 44px auto 0; padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,.12);
+    }
     nav a {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      min-height: 48px; padding: 12px 24px;
-      border: 1px solid rgba(255,255,255,.15); border-radius: 999px;
-      background: rgba(255,255,255,.06); color: #f5f3ff;
-      text-decoration: none; font-size: 15px; font-weight: 550;
-      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-      transition: background .2s ease, border-color .2s ease, transform .2s ease;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex: 1 1 130px;
+      gap: 11px; min-height: 52px; padding: 13px 24px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.045));
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
+      backdrop-filter: blur(16px) saturate(150%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 6px 18px rgba(0,0,0,.12);
+      color: #f4f2f7; text-decoration: none;
+      font-size: 15px; font-weight: 600; letter-spacing: -.01em;
+      transition: background .25s ease, border-color .25s ease, transform .25s ease;
     }
-    nav a:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.32); transform: translateY(-2px); }
-    a:focus-visible { outline: 2px solid #5eead4; outline-offset: 4px; }
+    nav a:hover {
+      border-color: rgba(255,255,255,.36);
+      background: linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,.09));
+      transform: translateY(-2px);
+    }
+    nav a:focus-visible { outline: 2px solid #d8d0f4; outline-offset: 4px; }
     svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
-    @keyframes drift-one { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(12vmax,8vmax,0) scale(1.12); } }
-    @keyframes drift-two { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(-10vmax,-7vmax,0) scale(1.1); } }
-    @media (max-width: 480px) {
-      .glow { filter: blur(50px); }
-      nav a { min-width: 132px; }
-      .aurora::after { background-size: 44px 44px; }
+
+    @media (max-width: 600px) {
+      .card { padding: 64px 24px 28px; border-radius: 28px; }
+      h1 { font-size: clamp(4.5rem, 24vw, 7rem); }
+      .tagline { font-size: 1rem; margin-top: 18px; }
+      nav { margin-top: 36px; padding-top: 26px; gap: 10px; }
+      nav a { padding: 12px 14px; flex-basis: 110px; }
+      .orb { filter: blur(40px); }
+      .violet { width: 125vw; height: 42vh; left: -45%; top: 8%; }
+      .indigo { width: 120vw; height: 45vh; right: -50%; top: 0; }
+      .teal { width: 120vw; height: 40vh; right: -25%; bottom: 0; }
+      .mauve { width: 100vw; height: 35vh; left: 0; top: 35%; }
+      .ring { width: 125vw; left: -12.5vw; top: calc(50% - 62.5vw); }
+      .ring.outer { width: 175vw; left: -37.5vw; top: calc(50% - 87.5vw); }
+    }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .card { background: rgba(25,25,33,.88); }
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
-      nav a:hover { transform: none; }
+      .layer, nav a, nav a:hover { transform: none !important; }
     }
   </style>
 </head>
 <body>
-  <div class="aurora" aria-hidden="true">
-    <div class="glow one"></div>
-    <div class="glow two"></div>
-    <div class="glow three"></div>
+  <div class="background" aria-hidden="true">
+    <div class="layer orb indigo" data-depth="18"></div>
+    <div class="layer orb violet" data-depth="32"></div>
+    <div class="layer orb teal" data-depth="26"></div>
+    <div class="layer orb mauve" data-depth="-22"></div>
+    <div class="layer ring outer" data-depth="12"></div>
+    <div class="layer ring" data-depth="-20"></div>
+    <div class="layer ribbon" data-depth="42"></div>
+    <div class="vignette"></div>
   </div>
   <main>
-    <p class="status">Coming soon</p>
-    <h1>Faizy</h1>
-    <p class="tagline">New site in the works.</p>
-    <nav aria-label="Social links">
+    <div class="card">
+      <h1>Faizy</h1>
+      <p class="tagline">New site in the works.</p>
+      <nav aria-label="Social links">
       <a href="https://x.com/thisisfaizy" rel="me noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>
         <span>X</span>
@@ -111,6 +183,96 @@
         <span>GitHub</span>
       </a>
     </nav>
+    </div>
   </main>
+  <script>
+    (() => {
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const touch = window.matchMedia("(hover: none), (pointer: coarse)");
+      const layers = Array.from(document.querySelectorAll("[data-depth]"));
+      let frame = 0, last = 0, x = 0, y = 0;
+      let mouseX = 0, mouseY = 0;
+      let orientationX = 0, orientationY = 0, lastOrientation = 0;
+      const clamp = (n) => Math.max(-1, Math.min(1, n));
+
+      function onPointer(e) {
+        if (e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+        mouseX = clamp((e.clientX / window.innerWidth) * 2 - 1);
+        mouseY = clamp((e.clientY / window.innerHeight) * 2 - 1);
+      }
+      function onLeave() { mouseX = 0; mouseY = 0; }
+      function onOrientation(e) {
+        if (typeof e.beta !== "number" || typeof e.gamma !== "number") return;
+        let a = e.gamma / 25;
+        let b = (e.beta - 45) / 30;
+        const angle = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
+        const r = angle * Math.PI / 180;
+        orientationX = clamp(a * Math.cos(r) + b * Math.sin(r));
+        orientationY = clamp(b * Math.cos(r) - a * Math.sin(r));
+        lastOrientation = performance.now();
+      }
+
+      function tick(now) {
+        const dt = last ? Math.min(now - last, 64) : 16;
+        last = now;
+        const isTouch = touch.matches;
+        let tx = mouseX, ty = mouseY;
+        if (isTouch) {
+          if (lastOrientation && performance.now() - lastOrientation < 2000) {
+            tx = orientationX;
+            ty = orientationY;
+          } else {
+            tx = Math.sin(now / 6500) * .8;
+            ty = Math.cos(now / 8500) * .65;
+          }
+        }
+        const ease = 1 - Math.exp(-dt / 220);
+        x += (tx - x) * ease;
+        y += (ty - y) * ease;
+        const driftX = Math.sin(now / 9000) * 6;
+        const driftY = Math.cos(now / 11000) * 5;
+        const scale = window.innerWidth < 600 ? .6 : 1;
+        for (const layer of layers) {
+          const depth = Number(layer.dataset.depth);
+          const factor = depth / 30;
+          const px = (x * depth + driftX * factor) * scale;
+          const py = (y * depth * .75 + driftY * factor) * scale;
+          layer.style.transform = "translate3d(" + px.toFixed(2) + "px," + py.toFixed(2) + "px,0)";
+        }
+        frame = requestAnimationFrame(tick);
+      }
+
+      function stop() {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        last = 0;
+        window.removeEventListener("pointermove", onPointer);
+        document.documentElement.removeEventListener("pointerleave", onLeave);
+        window.removeEventListener("deviceorientation", onOrientation);
+        lastOrientation = 0;
+      }
+      function sync() {
+        stop();
+        if (reduced.matches) {
+          x = y = mouseX = mouseY = 0;
+          for (const layer of layers) layer.style.transform = "";
+          return;
+        }
+        if (document.hidden) return;
+        window.addEventListener("pointermove", onPointer, { passive: true });
+        document.documentElement.addEventListener("pointerleave", onLeave);
+        if (touch.matches && window.DeviceOrientationEvent) {
+          window.addEventListener("deviceorientation", onOrientation, { passive: true });
+        }
+        frame = requestAnimationFrame(tick);
+      }
+      for (const query of [reduced, touch]) {
+        if (query.addEventListener) query.addEventListener("change", sync);
+        else query.addListener(sync);
+      }
+      document.addEventListener("visibilitychange", sync);
+      sync();
+    })();
+  </script>
 </body>
 </html>
