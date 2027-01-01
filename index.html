@@ -188,20 +188,7 @@
       display: inline-flex;
       justify-content: center;
     }
-    .ch {
-      display: inline-block;
-      background: linear-gradient(115deg, #f7f5fb 0%, #ffffff 28%, #d5f3ee 46%, #ffffff 58%, #d9d2ee 78%, #f4f1fa 100%);
-      background-size: 240% 100%;
-      background-position: var(--sheen, 0%) 0;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 2px 0 rgba(255,255,255,.12)) drop-shadow(0 12px 22px rgba(0,0,0,.28));
-      transform: translate3d(var(--cx,0), var(--cy,18px), 0) scale(var(--cs, .92));
-      opacity: var(--co, 0);
-      will-change: transform, opacity, filter;
-    }
-
+    h1 { width: 2.1287em; height: 1em; }
     h1 { overflow: visible; }
     .script {
       position: absolute;
@@ -214,9 +201,9 @@
       pointer-events: none;
       opacity: 1;
       filter: drop-shadow(0 0 10px rgba(214, 232, 255, .35));
-      transition: opacity .45s ease;
     }
-    .script.settled { opacity: 0; }
+    .script-glass { visibility: hidden; }
+    .script.settled .script-glass { visibility: visible; }
     .pen { pointer-events: none; }
     .tagline {
       position: relative; z-index: 1;
@@ -287,6 +274,36 @@
       nav a { min-height: 52px; padding: 12px 14px; flex-basis: 110px; }
       .shard { border-radius: 14px; }
     }
+    .girih {
+      position: absolute; inset: 0; z-index: 0;
+      width: 100%; height: 100%;
+      pointer-events: none; border-radius: inherit;
+      opacity: .12;
+      -webkit-mask-image: radial-gradient(ellipse at 50% 48%, rgba(0,0,0,.22) 0%, rgba(0,0,0,.38) 38%, #000 88%);
+      mask-image: radial-gradient(ellipse at 50% 48%, rgba(0,0,0,.22) 0%, rgba(0,0,0,.38) 38%, #000 88%);
+    }
+    .palestine {
+      position: relative; z-index: 1;
+      display: flex; align-items: center; justify-content: center;
+      width: 34px; height: 23px;
+      margin: 16px auto -30px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,.24);
+      background: linear-gradient(145deg, rgba(255,255,255,.14), rgba(255,255,255,.03));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 3px 10px rgba(0,0,0,.15);
+      opacity: var(--nav, 0);
+    }
+    .palestine svg { width: 24px; height: 16px; display: block; }
+    @media (max-width: 600px) {
+      .palestine { margin: 12px auto -12px; width: 30px; height: 21px; }
+      .palestine svg { width: 21px; height: 14px; }
+      .girih { opacity: .11; }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      .script-glass .hg-body { opacity: 1; }
+      #hg-fill stop { stop-opacity: .88; }
+    }
+
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
       .stage .card, .stage.refractive .card { background: #1c1b26; }
       nav a { background: #2b2937; }
@@ -325,7 +342,16 @@
       <div class="card">
         <span class="surface-light" aria-hidden="true"></span>
         <span class="rim" aria-hidden="true"></span>
-        <h1 aria-label="Faizy" tabindex="0"><span class="ch">F</span><span class="ch">a</span><span class="ch">i</span><span class="ch">z</span><span class="ch">y</span><svg class="script" viewBox="36 104 1000 548" aria-hidden="true" focusable="false">
+        <svg class="girih" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+          <defs>
+            <pattern id="girih-pattern" width="96" height="96" patternUnits="userSpaceOnUse">
+              <path d="M82.00,48.00 L48.00,82.00 L14.00,48.00 L48.00,14.00 Z M72.04,72.04 L23.96,72.04 L23.96,23.96 L72.04,23.96 Z M62.00,48.00 L48.00,62.00 L34.00,48.00 L48.00,34.00 Z M57.90,57.90 L38.10,57.90 L38.10,38.10 L57.90,38.10 Z M27.00,0.00 L0.00,27.00 L-27.00,0.00 L-0.00,-27.00 Z M19.09,19.09 L-19.09,19.09 L-19.09,-19.09 L19.09,-19.09 Z M7.07,7.07 L-7.07,7.07 L-7.07,-7.07 L7.07,-7.07 Z M123.00,0.00 L96.00,27.00 L69.00,0.00 L96.00,-27.00 Z M115.09,19.09 L76.91,19.09 L76.91,-19.09 L115.09,-19.09 Z M103.07,7.07 L88.93,7.07 L88.93,-7.07 L103.07,-7.07 Z M27.00,96.00 L0.00,123.00 L-27.00,96.00 L-0.00,69.00 Z M19.09,115.09 L-19.09,115.09 L-19.09,76.91 L19.09,76.91 Z M7.07,103.07 L-7.07,103.07 L-7.07,88.93 L7.07,88.93 Z M123.00,96.00 L96.00,123.00 L69.00,96.00 L96.00,69.00 Z M115.09,115.09 L76.91,115.09 L76.91,76.91 L115.09,76.91 Z M103.07,103.07 L88.93,103.07 L88.93,88.93 L103.07,88.93 Z M0,0 L0,0 M14.00,48.00 L0.00,27.00 M48.00,14.00 L27.00,0.00 M14.00,48.00 L0.00,69.00 M48.00,82.00 L27.00,96.00 M82.00,48.00 L96.00,27.00 M48.00,14.00 L69.00,0.00 M82.00,48.00 L96.00,69.00 M48.00,82.00 L69.00,96.00" fill="none" stroke="#05060c" stroke-width="2" transform="translate(0 1)"/>
+              <path d="M82.00,48.00 L48.00,82.00 L14.00,48.00 L48.00,14.00 Z M72.04,72.04 L23.96,72.04 L23.96,23.96 L72.04,23.96 Z M62.00,48.00 L48.00,62.00 L34.00,48.00 L48.00,34.00 Z M57.90,57.90 L38.10,57.90 L38.10,38.10 L57.90,38.10 Z M27.00,0.00 L0.00,27.00 L-27.00,0.00 L-0.00,-27.00 Z M19.09,19.09 L-19.09,19.09 L-19.09,-19.09 L19.09,-19.09 Z M7.07,7.07 L-7.07,7.07 L-7.07,-7.07 L7.07,-7.07 Z M123.00,0.00 L96.00,27.00 L69.00,0.00 L96.00,-27.00 Z M115.09,19.09 L76.91,19.09 L76.91,-19.09 L115.09,-19.09 Z M103.07,7.07 L88.93,7.07 L88.93,-7.07 L103.07,-7.07 Z M27.00,96.00 L0.00,123.00 L-27.00,96.00 L-0.00,69.00 Z M19.09,115.09 L-19.09,115.09 L-19.09,76.91 L19.09,76.91 Z M7.07,103.07 L-7.07,103.07 L-7.07,88.93 L7.07,88.93 Z M123.00,96.00 L96.00,123.00 L69.00,96.00 L96.00,69.00 Z M115.09,115.09 L76.91,115.09 L76.91,76.91 L115.09,76.91 Z M103.07,103.07 L88.93,103.07 L88.93,88.93 L103.07,88.93 Z M0,0 L0,0 M14.00,48.00 L0.00,27.00 M48.00,14.00 L27.00,0.00 M14.00,48.00 L0.00,69.00 M48.00,82.00 L27.00,96.00 M82.00,48.00 L96.00,27.00 M48.00,14.00 L69.00,0.00 M82.00,48.00 L96.00,69.00 M48.00,82.00 L69.00,96.00" fill="none" stroke="#f4f2f7" stroke-width="1.15" stroke-linejoin="round"/>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#girih-pattern)"/>
+        </svg>
+        <h1 aria-label="Faizy" tabindex="0"><svg class="script" viewBox="36 104 1000 548" aria-hidden="true" focusable="false">
       <defs>
         <filter id="pen-glow" x="-80%" y="-80%" width="260%" height="260%">
           <feGaussianBlur stdDeviation="7" result="b"/>
@@ -337,6 +363,56 @@
           <stop offset=".7" stop-color="#d5f3ee"/>
           <stop offset="1" stop-color="#d9d2ee"/>
         </linearGradient>
+        <path id="hg-path"/>
+        <linearGradient id="hg-fill" gradientUnits="userSpaceOnUse" x1="150" y1="140" x2="850" y2="620">
+          <stop offset="0" stop-color="#f7f5fb" stop-opacity=".70"/>
+          <stop offset=".24" stop-color="#e3dcf5" stop-opacity=".38"/>
+          <stop offset=".46" stop-color="#ffffff" stop-opacity=".53"/>
+          <stop offset=".55" stop-color="#d3c7ff" stop-opacity=".33"/>
+          <stop offset=".78" stop-color="#d5f3ee" stop-opacity=".45"/>
+          <stop offset="1" stop-color="#f7f5fb" stop-opacity=".64"/>
+        </linearGradient>
+        <linearGradient id="hg-edge" gradientUnits="userSpaceOnUse" x1="100" y1="130" x2="940" y2="620">
+          <stop offset="0" stop-color="#ffffff" stop-opacity=".98"/>
+          <stop offset=".2" stop-color="#e5dcff" stop-opacity=".78"/>
+          <stop offset=".4" stop-color="#ffffff" stop-opacity=".48"/>
+          <stop offset=".6" stop-color="#f4f2f7" stop-opacity=".92"/>
+          <stop offset=".8" stop-color="#84dccf" stop-opacity=".76"/>
+          <stop offset="1" stop-color="#ffffff" stop-opacity=".95"/>
+        </linearGradient>
+        <linearGradient id="hg-sheen" gradientUnits="userSpaceOnUse" x1="-190" y1="-130" x2="190" y2="130">
+          <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+          <stop offset=".38" stop-color="#d5f3ee" stop-opacity=".08"/>
+          <stop offset=".5" stop-color="#fff" stop-opacity=".58"/>
+          <stop offset=".62" stop-color="#d9d2ee" stop-opacity=".10"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="hg-spot" gradientUnits="userSpaceOnUse" cx="350" cy="200" r="340">
+          <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
+          <stop offset=".4" stop-color="#fff" stop-opacity=".35"/>
+          <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+        </radialGradient>
+        <mask id="hg-body" maskUnits="userSpaceOnUse" x="10" y="78" width="1056" height="600" style="mask-type:luminance"><use href="#hg-path" fill="none" stroke="#fff" stroke-width="26" data-hg-width="0" stroke-linecap="round" stroke-linejoin="round"/></mask>
+        <mask id="hg-rim" maskUnits="userSpaceOnUse" x="10" y="78" width="1056" height="600" style="mask-type:luminance"><use href="#hg-path" fill="none" stroke="#fff" stroke-width="26" data-hg-width="0" stroke-linecap="round" stroke-linejoin="round"/><use href="#hg-path" fill="none" stroke="#000" stroke-width="21.6" data-hg-width="-4.4" stroke-linecap="round" stroke-linejoin="round"/></mask>
+        <mask id="hg-upper" maskUnits="userSpaceOnUse" x="10" y="78" width="1056" height="600" style="mask-type:luminance"><use href="#hg-path" fill="none" stroke="#fff" stroke-width="21" data-hg-width="-5" stroke-linecap="round" stroke-linejoin="round"/><use href="#hg-path" fill="none" stroke="#000" stroke-width="21" data-hg-width="-5" stroke-linecap="round" stroke-linejoin="round" transform="translate(2.4 3.4)"/></mask>
+        <mask id="hg-lower" maskUnits="userSpaceOnUse" x="10" y="78" width="1056" height="600" style="mask-type:luminance"><use href="#hg-path" fill="none" stroke="#fff" stroke-width="22" data-hg-width="-4" stroke-linecap="round" stroke-linejoin="round"/><use href="#hg-path" fill="none" stroke="#000" stroke-width="22" data-hg-width="-4" stroke-linecap="round" stroke-linejoin="round" transform="translate(-1.8 -3)"/></mask>
+        <filter id="hg-depth" filterUnits="userSpaceOnUse" x="10" y="78" width="1056" height="600" color-interpolation-filters="sRGB">
+          <feOffset in="SourceAlpha" dx="0" dy="9" result="offset"/>
+          <feGaussianBlur in="offset" stdDeviation="8" result="shadowBlur"/>
+          <feFlood flood-color="#05060c" flood-opacity=".62"/>
+          <feComposite in2="shadowBlur" operator="in" result="shadow"/>
+          <feGaussianBlur in="SourceAlpha" stdDeviation="12" result="haloBlur"/>
+          <feFlood flood-color="#c2b1ff" flood-opacity=".20"/>
+          <feComposite in2="haloBlur" operator="in" result="halo"/>
+          <feMerge><feMergeNode in="shadow"/><feMergeNode in="halo"/></feMerge>
+        </filter>
+        <filter id="hg-inner" filterUnits="userSpaceOnUse" x="10" y="78" width="1056" height="600" color-interpolation-filters="sRGB">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="4.5" result="soft"/>
+          <feComposite in="SourceAlpha" in2="soft" operator="out" result="inner"/>
+          <feFlood flood-color="#f4f2f7" flood-opacity=".65"/>
+          <feComposite in2="inner" operator="in" result="glow"/>
+          <feGaussianBlur in="glow" stdDeviation=".7"/>
+        </filter>
       </defs>
       <g class="ink" fill="none" stroke="url(#ink)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
         <path d="M67.0 218.0 L69.0 234.0 L74.0 245.0 L92.0 265.0 L77.0 250.0"/>
@@ -400,6 +476,19 @@
         <path d="M762.0 331.0 L753.0 337.0 L739.0 355.0"/>
         <path d="M716.0 395.0 L702.0 415.0 L687.0 427.0"/>
       </g>
+      <g class="script-glass" opacity="0">
+        <use href="#hg-path" fill="none" stroke="#fff" stroke-width="26" data-hg-width="0" stroke-linecap="round" stroke-linejoin="round" filter="url(#hg-depth)"/>
+        <rect x="10" y="78" width="1056" height="600" fill="url(#hg-fill)" mask="url(#hg-body)" class="hg-body"/>
+        <g mask="url(#hg-body)">
+          <use href="#hg-path" fill="none" stroke="#fff" stroke-width="26" data-hg-width="0" stroke-linecap="round" stroke-linejoin="round" filter="url(#hg-inner)"/>
+          <rect x="10" y="78" width="1056" height="600" fill="#fff" opacity=".92" mask="url(#hg-upper)"/>
+          <rect x="10" y="78" width="1056" height="600" fill="#bdeee5" opacity=".55" mask="url(#hg-lower)"/>
+          <rect x="10" y="78" width="1056" height="600" fill="url(#hg-sheen)" />
+          <rect x="10" y="78" width="1056" height="600" fill="url(#hg-spot)" opacity=".30"/>
+        </g>
+        <rect x="10" y="78" width="1056" height="600" fill="url(#hg-edge)" mask="url(#hg-rim)" />
+        <rect x="10" y="78" width="1056" height="600" fill="url(#hg-spot)" mask="url(#hg-rim)" />
+      </g>
       <circle class="pen-halo" r="34" fill="rgba(186,220,255,.55)" opacity="0"/>
       <circle class="pen" r="16" fill="#ffffff" filter="url(#pen-glow)" opacity="0"/>
     </svg></h1>
@@ -414,6 +503,26 @@
             <span>GitHub</span>
           </a>
         </nav>
+        <div class="palestine" role="img" aria-label="Palestine">
+          <svg viewBox="0 0 30 20" aria-hidden="true" focusable="false">
+            <title>Palestine</title>
+            <defs><clipPath id="palestine-clip"><rect width="30" height="20" rx="2"/></clipPath>
+              <linearGradient id="palestine-glass" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".30"/>
+                <stop offset=".48" stop-color="#fff" stop-opacity=".10"/>
+                <stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+                <stop offset="1" stop-color="#fff" stop-opacity=".12"/>
+              </linearGradient>
+            </defs>
+            <g clip-path="url(#palestine-clip)" opacity=".78">
+              <rect width="30" height="20" fill="#f4f2f7"/>
+              <rect width="30" height="6.667" fill="#111218"/>
+              <rect y="13.333" width="30" height="6.667" fill="#168a4a"/>
+              <path d="M0 0 L12 10 L0 20 Z" fill="#cf3545"/>
+              <rect width="30" height="20" fill="url(#palestine-glass)"/>
+            </g>
+          </svg>
+        </div>
       </div>
     </div>
   </main>
@@ -427,7 +536,6 @@
     const stage = document.querySelector(".stage");
     const card = document.querySelector(".card");
     const word = document.querySelector("h1");
-    const letters = Array.from(document.querySelectorAll(".ch"));
     const buttons = Array.from(document.querySelectorAll("nav a"));
     const shardHost = document.getElementById("shards");
 
@@ -714,6 +822,26 @@ void main(){
     // ---------- intro: "Faizy" written stroke by stroke, then settles into glass ----------
     const scriptSvg = document.querySelector(".script");
     const inkPaths = Array.from(scriptSvg.querySelectorAll(".ink path"));
+    const ink = scriptSvg.querySelector(".ink");
+    const handGlass = scriptSvg.querySelector(".script-glass");
+    const handWidths = Array.from(scriptSvg.querySelectorAll("[data-hg-width]"));
+    const handFill = document.getElementById("hg-fill");
+    const handEdge = document.getElementById("hg-edge");
+    const handSheen = document.getElementById("hg-sheen");
+    const handSpot = document.getElementById("hg-spot");
+    // A single compound path keeps overlapping handwriting segments evenly translucent.
+    document.getElementById("hg-path").setAttribute("d", inkPaths.map(path => path.getAttribute("d")).join(" "));
+    let previousSettle = -1;
+    function lightXPoint() {
+      const motion = gentle ? 0.35 : 1;
+      const x = pointerActive ? (pointerX / W) * 2 - 1 : px;
+      return x * 420 * motion;
+    }
+    function lightYPoint() {
+      const motion = gentle ? 0.35 : 1;
+      const y = pointerActive ? (pointerY / H) * 2 - 1 : py;
+      return y * 220 * motion;
+    }
     const pen = scriptSvg.querySelector(".pen");
     const penHalo = scriptSvg.querySelector(".pen-halo");
     const inkLens = inkPaths.map(path => {
@@ -772,22 +900,31 @@ void main(){
       const settle = easeOut(clamp((t - writeDur) / settleDur, 0, 1));
       if (settle > 0) scriptSvg.classList.add("settled");
       else scriptSvg.classList.remove("settled");
-      scriptSvg.style.opacity = (1 - settle).toFixed(3);
-      letters.forEach(el => {
-        el.style.setProperty("--co", settle.toFixed(3));
-        el.style.setProperty("--cy", "0px");
-        el.style.setProperty("--cx", "0px");
-        el.style.setProperty("--cs", "1");
-        el.style.filter = "drop-shadow(0 2px 0 rgba(255,255,255,.12)) drop-shadow(0 12px 22px rgba(0,0,0,.28))";
-      });
+      if (settle !== previousSettle) {
+        handGlass.setAttribute("opacity", settle.toFixed(3));
+        ink.style.opacity = (1 - settle).toFixed(3);
+        const width = 16 + 10 * settle;
+        handWidths.forEach(el => el.setAttribute("stroke-width", (width + Number(el.dataset.hgWidth)).toFixed(2)));
+        previousSettle = settle;
+      }
       const tag = easeOut(clamp((t - 0.9) / 0.8, 0, 1));
       const nav = easeOut(clamp((t - 1.15) / 0.8, 0, 1));
       document.documentElement.style.setProperty("--tag", tag.toFixed(3));
       document.documentElement.style.setProperty("--nav", nav.toFixed(3));
-      // periodic light sweep across the glass letters, always moving
-      const sweepSpeed = gentle ? 0.045 : 0.11;
-      const sheen = ((sim * sweepSpeed) % 1) * 240;
-      letters.forEach(el => el.style.setProperty("--sheen", sheen.toFixed(1) + "%"));
+      // Light sweep across the glass handwriting, also responsive to pointer and tilt.
+      if (settle > 0) {
+        const sweepSpeed = gentle ? 0.045 : 0.11;
+        const sweep = ((sim * sweepSpeed) % 1);
+        const motion = gentle ? 0.35 : 1;
+        const sweepX = -250 + sweep * 1600 + px * 100 * motion;
+        handSheen.setAttribute("gradientTransform", "translate(" + sweepX.toFixed(1) + " 380)");
+        handSpot.setAttribute("cx", (536 + lightXPoint()).toFixed(1));
+        handSpot.setAttribute("cy", (380 + lightYPoint()).toFixed(1));
+        handFill.setAttribute("x1", (150 + px * 180 * motion).toFixed(1));
+        handFill.setAttribute("y2", (620 + py * 100 * motion).toFixed(1));
+        handEdge.setAttribute("x1", (100 + px * 220 * motion).toFixed(1));
+        handEdge.setAttribute("y1", (130 + py * 160 * motion).toFixed(1));
+      }
       if (t > writeDur + settleDur + 0.4) introOn = false;
     }
 
